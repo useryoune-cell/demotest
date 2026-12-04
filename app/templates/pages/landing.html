@@ -7,6 +7,7 @@
 <section class="ecosystem-home" aria-label="Hệ sinh thái giáo dục số">
     <div class="ecosystem-header">
         <h1>Hệ sinh thái giáo dục số</h1>
+        <p class="ecosystem-subtitle">Chọn một thử thách, khám phá ý tưởng và luyện cách đặt câu hỏi.</p>
     </div>
 
     {% if not session.get('role') %}
@@ -32,9 +33,24 @@
 
     {% endif %}
     {% if session.get('role') == 'student' %}<p><a href="{{ url_for('main.learning_profile') }}">Cập nhật trường, lớp và tự đánh giá kỹ năng</a></p>{% endif %}
+    {% set module_emoji = {
+        'nhiem-vu': '📝',
+        'chatbot-socratic': '💬',
+        'so-sanh-ba-cau-tra-loi': '⚖️',
+        'prompt-phan-bien': '✨',
+        'tham-tu-ai': '🔎',
+        'ban-do-lap-luan': '🧩',
+        'nhat-ky-phan-tu-ai': '📔',
+        'ho-so-nang-luc': '🌟',
+        'tin-hay-khong-tin': '🎯',
+        'ai-co-tinh-sai': '🐛',
+        'con-nguoi-truoc-ai-sau': '🧠',
+        'dau-truong-lap-luan': '🏆'
+    } %}
     <div class="ecosystem-grid">
         {% for module in modules %}
-        <a class="ecosystem-card" href="{{ url_for('main.module_detail', slug=module.slug) }}" aria-label="{{ module.title }}">
+        <a class="ecosystem-card" data-area="{{ module.area_key }}" href="{{ url_for('main.module_detail', slug=module.slug) }}" aria-label="{{ module.title }}">
+            <span class="ecosystem-card-emoji" aria-hidden="true">{{ module_emoji.get(module.slug, '✨') }}</span>
             <span class="ecosystem-image-frame">
                 {% if module.image %}
                 <img src="{{ url_for('static', filename=module.image, v='legacy-58eb4a1') }}" alt="">

@@ -1,0 +1,391 @@
+/* A colorful learning studio. Area accents repeat from the home cards into lessons. */
+body.landing-page {
+    background: #fff9f0 !important;
+    color: #17264d !important;
+}
+
+body.landing-page .ecosystem-home {
+    background: transparent !important;
+}
+
+body.landing-page .ecosystem-header h1 {
+    color: #17264d !important;
+    letter-spacing: -.035em;
+}
+
+.ecosystem-subtitle {
+    margin: 10px auto 24px;
+    max-width: 38rem;
+    color: #465574 !important;
+    font-size: clamp(.95rem, 1.8vw, 1.1rem);
+    line-height: 1.55;
+    text-align: center;
+}
+
+body.landing-page .ecosystem-role-card {
+    border: 2px solid #b4e6dc !important;
+    background: #edfaf6 !important;
+    box-shadow: 0 7px 0 #d5efe8 !important;
+}
+
+body.landing-page .ecosystem-role-card.admin {
+    border-color: #f5d79a !important;
+    background: #fff5df !important;
+    box-shadow: 0 7px 0 #f8e8bf !important;
+}
+
+body.landing-page .ecosystem-role-card > div > svg {
+    color: #008f83 !important;
+}
+
+body.landing-page .ecosystem-role-card.admin svg {
+    color: #b66b0f !important;
+}
+
+body.landing-page .ecosystem-card {
+    --card-accent: #2b5ee8;
+    --card-tint: #eaf0ff;
+    position: relative;
+    overflow: hidden;
+    border: 1px solid #dfe5f4 !important;
+    border-top: 5px solid var(--card-accent) !important;
+    border-radius: 18px !important;
+    background: #fff !important;
+    box-shadow: 0 9px 25px rgb(30 45 85 / 9%) !important;
+    transition: transform 180ms ease, box-shadow 180ms ease !important;
+}
+
+body.landing-page .ecosystem-card[data-area="starter"] {
+    --card-accent: #0d9f91;
+    --card-tint: #e8f9f3;
+}
+
+body.landing-page .ecosystem-card[data-area="training"] {
+    --card-accent: #e7635d;
+    --card-tint: #fff0eb;
+}
+
+body.landing-page .ecosystem-card[data-area="socratic"] {
+    --card-accent: #8257d6;
+    --card-tint: #f2edff;
+}
+
+body.landing-page .ecosystem-card[data-area="profile"] {
+    --card-accent: #d99717;
+    --card-tint: #fff6dc;
+}
+
+body.landing-page .ecosystem-card:hover,
+body.landing-page .ecosystem-card:focus-visible {
+    transform: translateY(-4px) !important;
+    box-shadow: 0 15px 30px rgb(30 45 85 / 15%) !important;
+}
+
+body.landing-page .ecosystem-image-frame {
+    background: var(--card-tint) !important;
+}
+
+body.landing-page .ecosystem-card strong {
+    color: #17264d !important;
+    font-weight: 800 !important;
+}
+
+.ecosystem-card-emoji {
+    position: absolute;
+    top: 14px;
+    right: 14px;
+    z-index: 2;
+    display: grid;
+    width: 42px;
+    height: 42px;
+    place-items: center;
+    border: 2px solid #fff;
+    border-radius: 14px;
+    background: var(--card-tint);
+    box-shadow: 0 3px 10px rgb(30 45 85 / 12%);
+    font-size: 1.35rem;
+    line-height: 1;
+}
+
+body:not(.landing-page):not(.game-page) {
+    --ui-bg: #fff9f1;
+    --ui-surface: #fffefd;
+    --ui-border: #e6e0ee;
+    --ui-primary: #285ce8;
+    --ui-primary-hover: #1e4ed0;
+    --ui-primary-soft: #eaf0ff;
+    --ui-ai: #7950c8;
+    --ui-ai-soft: #f3edff;
+    --ui-secondary: #45536d;
+    --ui-shadow: 0 7px 22px rgb(31 49 93 / 8%);
+}
+
+html.theme-dark body:not(.landing-page):not(.game-page) {
+    --ui-bg: #101827;
+    --ui-surface: #1c293d;
+    --ui-border: #35445d;
+    --ui-primary-soft: #263e72;
+    --ui-ai-soft: #332a52;
+    --ui-text: #f4f6fc;
+    --ui-secondary: #d5deef;
+    --ui-muted: #b4c1d5;
+    --ui-ring: rgb(135 174 255 / 65%);
+}
+
+@layer notebook {
+    body:not(.landing-page):not(.game-page) .site-header {
+        background: #fffefd !important;
+        border-bottom: 2px solid #e8def8 !important;
+        box-shadow: 0 3px 16px rgb(31 49 93 / 6%) !important;
+    }
+
+    body:not(.landing-page):not(.game-page) .brand-mark {
+        background: #285ce8 !important;
+        box-shadow: 3px 3px 0 #ffd56c !important;
+    }
+
+    body:not(.landing-page):not(.game-page) :is(.auth-card,.app-panel,.socratic-chat-panel,.thinking-board,.assignment-task-box,.detective-task) {
+        border-color: #e6e0ee !important;
+        border-radius: 18px !important;
+        box-shadow: 0 7px 22px rgb(31 49 93 / 8%) !important;
+    }
+
+    body:not(.landing-page):not(.game-page) :is(.button.primary,.header-cta) {
+        background: #285ce8 !important;
+        border-color: #285ce8 !important;
+        color: #fff !important;
+        box-shadow: 0 7px 16px rgb(40 92 232 / 20%) !important;
+    }
+
+    body:not(.landing-page):not(.game-page) :is(.button.primary,.header-cta):hover {
+        background: #1e4ed0 !important;
+        border-color: #1e4ed0 !important;
+        transform: translateY(-2px) !important;
+    }
+
+    body:not(.landing-page):not(.game-page) :is(.module-detail-hero,.teacher-top) {
+        padding: 22px 24px !important;
+        border: 1px solid #dce6fb !important;
+        border-left: 6px solid #285ce8 !important;
+        border-radius: 18px !important;
+        background: #f0f5ff !important;
+        box-shadow: 0 7px 20px rgb(31 49 93 / 6%) !important;
+    }
+
+    body .app-content.socratic-page .module-detail-hero {
+        background: #f3edff !important;
+        border-color: #e7dcff !important;
+        border-left-color: #8257d6 !important;
+    }
+
+    body .app-content.prompt-workshop :is(.workshop-hero,.module-detail-hero) {
+        background: #fff5db !important;
+        border-color: #f4e2ad !important;
+        border-left: 6px solid #d99717 !important;
+        border-radius: 18px !important;
+        padding: 22px 24px !important;
+    }
+
+    body .app-content.detective-page .module-detail-hero {
+        background: #e8f9f3 !important;
+        border-color: #c9eee4 !important;
+        border-left-color: #0d9f91 !important;
+    }
+
+    body .app-content.argument-page .module-detail-hero {
+        background: #fff0eb !important;
+        border-color: #f8d8d0 !important;
+        border-left-color: #e7635d !important;
+    }
+
+    body .app-content.socratic-page .module-detail-hero h1::before { content: '💬'; margin-right: .5rem; }
+    body .app-content.assignment-list-page .module-detail-hero h1::before { content: '📝'; margin-right: .5rem; }
+    body .app-content.prompt-workshop h1::before { content: '✨'; margin-right: .5rem; }
+    body .app-content.detective-page .module-detail-hero h1::before { content: '🔎'; margin-right: .5rem; }
+    body .app-content.argument-page .module-detail-hero h1::before { content: '🧩'; margin-right: .5rem; }
+    body .teacher-page-content .teacher-top h1::before { content: '📊'; margin-right: .5rem; }
+
+    body .auth-card {
+        border-top: 6px solid #8257d6 !important;
+        box-shadow: 0 16px 40px rgb(56 49 112 / 13%) !important;
+    }
+
+    body .auth-card h1::before { content: '🌈'; margin-right: .5rem; }
+    body .ui-role-tabs button:nth-child(1)::before { content: '🎒'; margin-right: .35rem; }
+    body .ui-role-tabs button:nth-child(2)::before { content: '👩‍🏫'; margin-right: .35rem; }
+    body .ui-role-tabs button:nth-child(3)::before { content: '🛠️'; margin-right: .35rem; }
+    body .ui-role-tabs button[aria-pressed="true"] {
+        background: #eaf0ff !important;
+        color: #1e4ed0 !important;
+        box-shadow: inset 0 0 0 1px #b6c9ff !important;
+    }
+
+    body .ui-metric:nth-child(3n + 1) { background: #eaf0ff !important; border-top: 4px solid #285ce8 !important; }
+    body .ui-metric:nth-child(3n + 2) { background: #e8f9f3 !important; border-top: 4px solid #0d9f91 !important; }
+    body .ui-metric:nth-child(3n) { background: #fff1e9 !important; border-top: 4px solid #e7635d !important; }
+    body .ui-metric:nth-child(3n + 2) strong { color: #087c73 !important; }
+    body .ui-metric:nth-child(3n) strong { color: #b9453e !important; }
+
+    body .socratic-stagebar .stage-pill { border-left: 4px solid var(--stage-accent) !important; background: var(--stage-soft) !important; }
+    body .socratic-stagebar .stage-probe { --stage-accent: #285ce8; --stage-soft: #eaf0ff; }
+    body .socratic-stagebar .stage-claim { --stage-accent: #d99717; --stage-soft: #fff5db; }
+    body .socratic-stagebar .stage-evidence { --stage-accent: #0d9f91; --stage-soft: #e8f9f3; }
+    body .socratic-stagebar .stage-counter { --stage-accent: #e7635d; --stage-soft: #fff0eb; }
+    body .socratic-stagebar .stage-revise { --stage-accent: #8257d6; --stage-soft: #f3edff; }
+    body .socratic-stagebar .stage-synthesize { --stage-accent: #d99717; --stage-soft: #fff5db; }
+    body .socratic-stagebar .stage-pill.active {
+        border: 2px solid var(--stage-accent) !important;
+        border-left-width: 4px !important;
+        background: var(--stage-soft) !important;
+        color: #17264d !important;
+        box-shadow: 0 5px 14px rgb(31 49 93 / 12%) !important;
+    }
+
+    body .app-content.socratic-page .socratic-message.user,
+    body .app-content.socratic-page .socratic-message.user :is(span,p,strong) {
+        color: #fff !important;
+    }
+
+    body #socraticThread .socratic-message.user p {
+        color: #fff !important;
+    }
+
+    body .app-content.socratic-page .socratic-message.user {
+        background: #285ce8 !important;
+    }
+
+    html.theme-dark body:not(.landing-page):not(.game-page) .site-header {
+        background: #1c293d !important;
+        border-bottom-color: #35445d !important;
+    }
+
+    html.theme-dark body:not(.landing-page):not(.game-page) :is(.module-detail-hero,.teacher-top) {
+        background: #243758 !important;
+        border-color: #354d77 !important;
+        border-left-color: #7aa2ff !important;
+    }
+
+    html.theme-dark body .app-content.socratic-page .module-detail-hero {
+        background: #302849 !important;
+        border-color: #564574 !important;
+        border-left-color: #a889f0 !important;
+    }
+
+    html.theme-dark body .app-content.socratic-page .socratic-stagebar .stage-pill {
+        background: #26344e !important;
+        color: #f4f6fc !important;
+    }
+
+    html.theme-dark body .app-content.socratic-page .socratic-stagebar .stage-pill.active {
+        background: #35486b !important;
+        color: #fff !important;
+    }
+
+    html.theme-dark body .ui-metric:nth-child(n) {
+        background: #26344e !important;
+    }
+
+    html.theme-dark body .ui-menu-toggle {
+        background: #263e72 !important;
+        color: #dbe8ff !important;
+    }
+
+    html.theme-dark body .app-content.socratic-page .socratic-mode-switch {
+        background: transparent !important;
+    }
+
+    html.theme-dark body .app-content.socratic-page .socratic-mode-button.active {
+        background: #315899 !important;
+        border-color: #7aa2ff !important;
+        color: #fff !important;
+    }
+
+    html.theme-dark body .app-content.socratic-page .socratic-mode-button.active span {
+        color: #fff !important;
+    }
+
+    html.theme-dark body .app-content.socratic-page .board-section {
+        background: #26344e !important;
+    }
+
+    html.theme-dark body .app-content.socratic-page .board-section h3 {
+        color: #dbe5f7 !important;
+    }
+
+    html.theme-dark body .app-content.socratic-page .board-section h3 span {
+        color: #dbe5f7 !important;
+    }
+
+    html.theme-dark body .chatbot-rating .button.secondary {
+        background: #263e72 !important;
+        color: #e6eeff !important;
+        border-color: #5274b4 !important;
+    }
+
+    @media (max-width: 767px) {
+        body .ui-role-tabs button {
+            display: flex !important;
+            min-width: 0 !important;
+            min-height: 68px !important;
+            align-items: center !important;
+            justify-content: center !important;
+            flex-direction: column !important;
+            gap: 3px !important;
+            padding: 6px 2px !important;
+            text-align: center !important;
+            line-height: 1.2 !important;
+        }
+
+        body .ui-role-tabs button::before {
+            display: block !important;
+            margin: 0 !important;
+            font-size: 1.15rem !important;
+            line-height: 1 !important;
+        }
+
+        body .site-header .account-menu summary {
+            display: block !important;
+            max-width: 118px !important;
+            overflow: hidden !important;
+            text-overflow: ellipsis !important;
+            white-space: nowrap !important;
+        }
+
+        body .app-content.socratic-page .socratic-chat-panel {
+            display: flex !important;
+            flex-direction: column !important;
+        }
+
+        body .app-content.socratic-page #socraticThread {
+            min-height: 210px !important;
+            max-height: 42dvh !important;
+        }
+
+        body .app-content.socratic-page .socratic-form {
+            position: static !important;
+            bottom: auto !important;
+        }
+
+        body .app-content.socratic-page .socratic-stagebar {
+            grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+            gap: 6px !important;
+            margin-bottom: 18px !important;
+        }
+
+        body .app-content.socratic-page .stage-pill {
+            min-height: 62px !important;
+            padding: 7px 10px !important;
+        }
+
+        body .app-content.socratic-page .stage-pill :is(span,small) {
+            font-size: .72rem !important;
+            line-height: 1.15 !important;
+        }
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    body.landing-page .ecosystem-card { transition: none !important; }
+    body.landing-page .ecosystem-card:hover,
+    body.landing-page .ecosystem-card:focus-visible { transform: none !important; }
+}
