@@ -587,6 +587,7 @@ if (socraticForm) {
         appendSocraticMessage("user", content);
         socraticState.messages.push({ role: "user", content });
         socraticInput.value = "";
+        socraticInput.dispatchEvent(new Event("input", { bubbles: true }));
         socraticInput.disabled = true;
         const submitButton = socraticForm.querySelector('button[type="submit"]');
         submitButton.disabled = true;
@@ -621,6 +622,7 @@ if (socraticForm) {
             socraticMeta.textContent = "AI chưa trả lời được. Câu hỏi được giữ lại để em thử gửi lại.";
             socraticState.messages.pop();
             socraticInput.value = content;
+            socraticInput.dispatchEvent(new Event("input", { bubbles: true }));
         } finally {
             socraticInput.disabled = false;
             submitButton.disabled = false;
