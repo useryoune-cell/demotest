@@ -611,7 +611,9 @@ if (socraticForm) {
             setSocraticStage(Number(data.stage_index || 0));
             addBoardUpdates(data.board_updates || {});
             addSocraticLabels(data.labels || []);
-            socraticMeta.textContent = `${data.meta.mode_label || "Socratic"} · ${data.stage.key} · ${data.meta.model} · ${data.meta.key_label}`;
+            socraticMeta.textContent = data.meta.ai_available === false
+                ? "Gợi ý dự phòng · Gemini tạm thời không phản hồi"
+                : `${data.meta.mode_label || "Socratic"} · ${data.stage.key} · ${data.meta.model} · ${data.meta.key_label}`;
             socraticState.messages.push({ role: "assistant", content: data.ai_message });
         } catch (error) {
             loading.remove();

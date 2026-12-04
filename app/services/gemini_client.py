@@ -20,6 +20,7 @@ class GeminiKeyState:
     disabled: bool = False
     requests_sent: int = 0
     errors_seen: int = 0
+    consecutive_errors: int = 0
     last_error: str = ""
 
     @property
@@ -52,33 +53,43 @@ class GeminiKeyManager:
         with self._lock:
             now = time.time()
             total = len(self._states)
-            for _ in range(total):
-                state = self._states[self._cursor]
-                self._cursor = (self._cursor + 1) % total
-                if not state.disabled and state.cooldown_until <= now:
+            available = [state for state in self._states
+                         if not state.disabled and state.cooldown_until <= now]
+            if not available:
+                raise GeminiClientError("No Gemini API key is currently available.", retryable=True)
+            fewest_errors = min(state.consecutive_errors for state in available)
+            for offset in range(total):
+                index = (self._cursor + offset) % total
+                state = self._states[index]
+                if state in available and state.consecutive_errors == fewest_errors:
+                    self._cursor = (index + 1) % total
                     return state
         raise GeminiClientError("No Gemini API key is currently available.", retryable=True)
 
     def mark_success(self, state):
         with self._lock:
             state.requests_sent += 1
+            state.consecutive_errors = 0
             state.last_error = ""
 
     def cooldown(self, state, message):
         with self._lock:
             state.errors_seen += 1
+            state.consecutive_errors += 1
             state.last_error = message
             state.cooldown_until = time.time() + self._cooldown_seconds
 
     def disable(self, state, message):
         with self._lock:
             state.errors_seen += 1
+            state.consecutive_errors += 1
             state.last_error = message
             state.disabled = True
 
     def mark_error(self, state, message):
         with self._lock:
             state.errors_seen += 1
+            state.consecutive_errors += 1
             state.last_error = message
 
     def status(self):

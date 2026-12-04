@@ -1078,7 +1078,8 @@ def socratic_message():
         parsed = parse_socratic_response(result.text, stage_index)
     except GeminiClientError as exc:
         current_app.logger.warning("Socratic Gemini unavailable: %s", exc)
-        return jsonify({"error": "AI chưa trả lời được trong thời gian chờ hoặc đang gặp lỗi. Em hãy thử gửi lại câu hỏi."}), 502
+        parsed = fallback_socratic_response(stage_index)
+        result = None
     except ValueError:
         parsed = fallback_socratic_response(stage_index)
         result = None
@@ -1093,9 +1094,10 @@ def socratic_message():
         {
             **parsed,
             "meta": {
-                "model": result.model if result else current_app.config["GEMINI_MODEL"],
+                "model": result.model if result else "fallback",
                 "key_label": f"key_{result.key_index + 1}" if result else "fallback",
                 "attempts": result.attempts if result else 0,
+                "ai_available": result is not None,
                 "mode": mode,
                 "mode_label": SOCRATIC_MODES[mode]["label"],
             },

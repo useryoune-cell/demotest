@@ -150,9 +150,17 @@ def parse_socratic_response(raw_text, current_stage_index):
 
 
 def fallback_socratic_response(current_stage_index):
-    stage_index = min(current_stage_index + 1, len(SOCRATIC_STAGES) - 1)
+    stage_index = min(max(int(current_stage_index or 0), 0), len(SOCRATIC_STAGES) - 1)
+    questions = [
+        "Em muốn kiểm chứng vấn đề hoặc câu trả lời nào?",
+        "Nhận định chính của em về vấn đề đó là gì?",
+        "Em có bằng chứng hoặc nguồn độc lập nào cho nhận định ấy?",
+        "Có trường hợp nào có thể phản bác nhận định của em không?",
+        "Sau khi xem xét phản ví dụ, em muốn điều chỉnh nhận định thế nào?",
+        "Em có thể tóm tắt kết luận và căn cứ của mình không?",
+    ]
     return {
-        "ai_message": "Em hãy nêu rõ nhận định chính và một bằng chứng cụ thể để mình cùng kiểm tra độ vững của lập luận.",
+        "ai_message": "Gemini đang tạm thời không phản hồi. Đây là gợi ý dự phòng: " + questions[stage_index],
         "stage_index": stage_index,
         "stage": SOCRATIC_STAGES[stage_index],
         "labels": [],

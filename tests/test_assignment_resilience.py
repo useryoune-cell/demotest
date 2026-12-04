@@ -92,6 +92,11 @@ class GeminiResilience(unittest.TestCase):
         self.assertEqual(request.call_count, 2)
         self.assertLessEqual(sum(request.call_args_list[0].kwargs['timeout']), 17)
 
+    def test_key_with_repeated_errors_is_deprioritized_after_cooldown(self):
+        manager = GeminiKeyManager(['unreliable', 'healthy-a', 'healthy-b'])
+        manager._states[0].consecutive_errors = 2
+        self.assertEqual([manager.next_key().index for _ in range(6)], [1, 2, 1, 2, 1, 2])
+
     def test_socratic_request_splits_timeout_budget_across_keys(self):
         import tempfile
         from app import create_app
@@ -106,7 +111,11 @@ class GeminiResilience(unittest.TestCase):
             with patch('app.routes.GeminiClient.from_app_config', return_value=provider):
                 response = client.post('/api/modules/socratic/message', json={
                     'messages': [{'role': 'user', 'content': 'Hi'}], 'stage_index': 0})
-            self.assertEqual(response.status_code, 502)
+            self.assertEqual(response.status_code, 200)
+            self.assertFalse(response.json['meta']['ai_available'])
+            self.assertEqual(response.json['meta']['model'], 'fallback')
+            self.assertEqual(response.json['stage_index'], 0)
+            self.assertIn('gợi ý dự phòng', response.json['ai_message'])
             self.assertEqual(provider.generate_text.call_args.kwargs, {
                 'max_attempts': 2, 'deadline_seconds': 35, 'per_attempt_seconds': 17})
 
