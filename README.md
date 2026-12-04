@@ -69,9 +69,11 @@ for short tutoring responses. Set it to `high` if more internal reasoning is
 needed, or an empty value to use the provider default. This setting is sent only
 for Gemini 3 Flash models; other model families retain their own defaults.
 
-AI requests share a 35-second retry budget by default; `GEMINI_TIMEOUT_SECONDS`
+AI requests share a 35-second retry budget by default. Socratic chat allows 60 seconds
+across two keys (up to 30 seconds each), while its browser request waits 75 seconds.
+`GEMINI_TIMEOUT_SECONDS`
 limits each network read rather than multiplying the total wait by the number of
-keys. Socratic chat also stops waiting in the browser after 45 seconds, restores
+keys. Socratic chat restores
 the question on failure, and allows retry. Assignment chat returns an explicitly
 labelled self-study hint if Gemini is unavailable. Check Render logs for
 `Socratic Gemini unavailable` or `Assignment chat Gemini unavailable` to diagnose

@@ -45,7 +45,7 @@ def run():
                     if failure == 'timeout':
                         page.wait_for_function('document.querySelector("#socraticInput").disabled')
                         page.evaluate('document.querySelector("#socraticForm").dispatchEvent(new Event("submit", {cancelable:true}))')
-                        page.clock.fast_forward(45001)
+                        page.clock.fast_forward(75001)
                     page.wait_for_function('!document.querySelector("#socraticInput").disabled')
                     assert page.locator('#socraticInput').input_value() == question
                     assert page.locator('#socraticForm button[type=submit]').is_enabled()

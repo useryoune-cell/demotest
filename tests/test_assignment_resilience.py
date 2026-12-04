@@ -117,7 +117,7 @@ class GeminiResilience(unittest.TestCase):
             self.assertEqual(response.json['stage_index'], 0)
             self.assertIn('gợi ý dự phòng', response.json['ai_message'])
             self.assertEqual(provider.generate_text.call_args.kwargs, {
-                'max_attempts': 2, 'deadline_seconds': 35, 'per_attempt_seconds': 17})
+                'max_attempts': 2, 'deadline_seconds': 60, 'per_attempt_seconds': 30})
 
     def test_retries_share_time_budget(self):
         client = GeminiClient(GeminiKeyManager(['test-a', 'test-b']), 'test-model')

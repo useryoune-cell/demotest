@@ -1074,7 +1074,7 @@ def socratic_message():
     try:
         client = GeminiClient.from_app_config(current_app.config)
         # Leave time for a second key when the first provider request stalls.
-        result = client.generate_text(prompt, max_attempts=2, deadline_seconds=35, per_attempt_seconds=17)
+        result = client.generate_text(prompt, max_attempts=2, deadline_seconds=60, per_attempt_seconds=30)
         parsed = parse_socratic_response(result.text, stage_index)
     except GeminiClientError as exc:
         current_app.logger.warning("Socratic Gemini unavailable: %s", exc)

@@ -1,6 +1,6 @@
-async function learningRequest(url, payload) {
+async function learningRequest(url, payload, timeoutMs = 45000) {
     const controller = new AbortController();
-    const timeout = window.setTimeout(() => controller.abort(), 45000);
+    const timeout = window.setTimeout(() => controller.abort(), timeoutMs);
     try {
         const response = await fetch(url, {
             method: 'POST',
@@ -601,7 +601,7 @@ if (socraticForm) {
                 stage_index: socraticState.stageIndex,
                 board: socraticState.board,
                 mode: socraticState.mode,
-            });
+            }, 75000);
             if (typeof data.ai_message !== 'string' || !data.ai_message.trim() || !data.meta || !data.stage) {
                 throw new Error('AI trả về nội dung không hợp lệ. Em hãy thử gửi lại.');
             }
