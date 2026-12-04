@@ -1073,7 +1073,8 @@ def socratic_message():
     prompt = build_socratic_prompt(messages=messages, stage_index=stage_index, board=board, mode=mode)
     try:
         client = GeminiClient.from_app_config(current_app.config)
-        result = client.generate_text(prompt)
+        # Leave time for a second key when the first provider request stalls.
+        result = client.generate_text(prompt, max_attempts=2, deadline_seconds=35, per_attempt_seconds=17)
         parsed = parse_socratic_response(result.text, stage_index)
     except GeminiClientError as exc:
         current_app.logger.warning("Socratic Gemini unavailable: %s", exc)

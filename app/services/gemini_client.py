@@ -213,7 +213,7 @@ class GeminiClient:
             )
         except requests.RequestException as exc:
             message = f"Network error on {state.label}: {type(exc).__name__}"
-            self.key_manager.mark_error(state, message)
+            self.key_manager.cooldown(state, message)
             raise GeminiClientError(message, retryable=True) from exc
 
         if response.status_code == 429:

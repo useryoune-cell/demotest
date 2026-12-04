@@ -77,6 +77,39 @@ class GeminiResilience(unittest.TestCase):
         self.assertNotIn('private-test-secret', str(error.exception))
         self.assertNotIn('private-test-secret', client.key_manager.status()[0]['last_error'])
 
+    def test_timeout_moves_to_next_key_and_cools_down_slow_key(self):
+        import requests
+
+        response = Mock(status_code=200, ok=True)
+        response.json.return_value = {'candidates': [{'content': {'parts': [{'text': 'reply'}]}}]}
+        client = GeminiClient(GeminiKeyManager(['slow-key', 'working-key']), 'test-model')
+        with patch('app.services.gemini_client.requests.post', side_effect=[requests.ReadTimeout(), response]) as request:
+            result = client.generate_text('question', max_attempts=2, deadline_seconds=35, per_attempt_seconds=17)
+        self.assertEqual(result.text, 'reply')
+        self.assertEqual(result.attempts, 2)
+        self.assertEqual(result.key_index, 1)
+        self.assertEqual(client.key_manager.status()[0]['status'], 'cooldown')
+        self.assertEqual(request.call_count, 2)
+        self.assertLessEqual(sum(request.call_args_list[0].kwargs['timeout']), 17)
+
+    def test_socratic_request_splits_timeout_budget_across_keys(self):
+        import tempfile
+        from app import create_app
+
+        with tempfile.TemporaryDirectory() as directory:
+            app = create_app()
+            app.config.update(TESTING=True, DATA_DIR=directory, GEMINI_API_KEYS=['test'])
+            client = app.test_client()
+            client.get('/app')  # Creates the demo guest session.
+            provider = Mock()
+            provider.generate_text.side_effect = GeminiClientError('ReadTimeout')
+            with patch('app.routes.GeminiClient.from_app_config', return_value=provider):
+                response = client.post('/api/modules/socratic/message', json={
+                    'messages': [{'role': 'user', 'content': 'Hi'}], 'stage_index': 0})
+            self.assertEqual(response.status_code, 502)
+            self.assertEqual(provider.generate_text.call_args.kwargs, {
+                'max_attempts': 2, 'deadline_seconds': 35, 'per_attempt_seconds': 17})
+
     def test_retries_share_time_budget(self):
         client = GeminiClient(GeminiKeyManager(['test-a', 'test-b']), 'test-model')
         with patch('app.services.gemini_client.time.monotonic', side_effect=[0, 0, 18.1]), \
